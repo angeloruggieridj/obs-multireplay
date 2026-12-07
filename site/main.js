@@ -5,6 +5,77 @@
 
   var IT = {
     "nav.why": "Perché",
+    "nav.tour": "Tour",
+    "nav.specs": "Specifiche",
+    "tour.eyebrow": "Un giro del pannello",
+    "tour.title": "Ogni tasto ha un compito.",
+    "tour.body": "La dock è disposta come un controller di replay: le immagini in alto, la lista al centro, i tasti dove stanno le mani. Punta un numero.",
+    "steps.eyebrow": "Come si lavora",
+    "steps.title": "Dall’azione al Program in cinque tasti.",
+    "steps.1.t": "Registra",
+    "steps.1.b": "REC fa partire tutti gli angoli insieme, su una timeline.",
+    "steps.2.t": "Marca",
+    "steps.2.b": "Dopo che succede, −5s marca i cinque secondi appena visti.",
+    "steps.3.t": "Scegli l’angolo",
+    "steps.3.b": "Clicca il riquadro con l’inquadratura migliore. Spunta altri angoli per suonarli in fila.",
+    "steps.4.t": "Mandalo in onda",
+    "steps.4.b": "Riproduci eventi prende il Program con la tua transizione e lo restituisce alla fine.",
+    "steps.5.t": "Tienilo",
+    "steps.5.b": "Esporta l’evento, o tutti gli highlights, in pochi secondi e senza ricodifica.",
+    "spec.eyebrow": "Specifiche",
+    "spec.title": "I numeri.",
+    "tour.bays.t": "Due baie di replay",
+    "tour.bays.b": "A in onda mentre prepari B. Ognuna è un normale input di OBS nelle tue scene.",
+    "tour.tiles.t": "Ogni camera, con tally",
+    "tour.tiles.b": "Verde è l’angolo che guardi, rosso quello in onda. Clicca un riquadro per sceglierlo.",
+    "tour.tool.t": "Live e Monitors",
+    "tour.tool.b": "Live riporta il pannello al fronte live; Monitors mette via le immagini per risparmiare GPU.",
+    "tour.lists.t": "Venti liste di eventi",
+    "tour.lists.b": "Rinominale, cerca fra id, tag e angoli, tieni una scaletta tua.",
+    "tour.cell.t": "Una cella per angolo",
+    "tour.cell.b": "Suona o no, e a che velocità. Un clic la cambia, nessun dialog.",
+    "tour.rec.t": "REC con pre-flight",
+    "tour.rec.b": "Spazio libero in minuti di girato, velocità del disco e RAM controllati prima della presa.",
+    "tour.ab.t": "Quale baia guidano i tasti",
+    "tour.ab.b": "A, B o entrambe, e il tasto che scambia ciò che stanno suonando.",
+    "tour.mark.t": "Marca all’indietro",
+    "tour.mark.b": "−5s, −10s, −20s, IN e OUT, e il trim al fotogramma di un evento già marcato.",
+    "tour.transport.t": "Trasporto",
+    "tour.transport.b": "Play, stop, indietro, un fotogramma indietro, uno avanti, e NOW per tornare al fronte live.",
+    "tour.play.t": "Riproduci eventi",
+    "tour.play.b": "L’unico tasto che prende il Program, attraverso le tue transizioni di OBS.",
+    "tour.speed.t": "Velocità",
+    "tour.speed.b": "Preset dal 25% a 2×, e uno slider dal 5% che applica mentre si muove.",
+    "tour.onair.t": "Cosa è in onda",
+    "tour.onair.b": "La banda verde si riempie lungo la clip o l’intera sequenza, con il tempo rimanente. La barra sotto è tutta la registrazione.",
+    "spec.angles.k": "Angoli",
+    "spec.angles.v": "Fino a 8, su una timeline condivisa",
+    "spec.bays.k": "Baie di replay",
+    "spec.bays.v": "2 (la B è opzionale), ognuna un input di OBS",
+    "spec.latency.k": "Fronte live",
+    "spec.latency.v": "Circa 140 ms dietro la diretta (misurato, iGPU Intel, 1080p30)",
+    "spec.skew.k": "Sfasamento fra angoli",
+    "spec.skew.v": "0 ms: ogni pacchetto porta lo stesso orologio di sistema",
+    "spec.speed.k": "Velocità",
+    "spec.speed.v": "Dal 5% al 200%, cambiata mentre suona; lo slow motion tiene la tonalità",
+    "spec.reverse.k": "Indietro e passo",
+    "spec.reverse.v": "In entrambe le direzioni; all’indietro è muto",
+    "spec.lists.k": "Liste di eventi",
+    "spec.lists.v": "20, rinominabili e ricercabili, con tag e note",
+    "spec.export.k": "Export",
+    "spec.export.v": "MP4 per evento o highlights in un file, in stream copy; capitoli YouTube",
+    "spec.control.k": "Controllo",
+    "spec.control.v": "Hotkey di OBS, tastiera della dock, obs-websocket; JLCooper SloMo Mini, Contour ShuttlePRO v2",
+    "spec.rec.k": "Registrazione",
+    "spec.rec.v": "Branch Output (necessario), un Hybrid MP4 per camera",
+    "spec.obs.k": "OBS Studio",
+    "spec.obs.v": "Da 32.0 a 33.0.3, compilato e verificato in CI",
+    "spec.os.k": "Piattaforme",
+    "spec.os.v": "Windows x64, macOS universale, Ubuntu 24.04 e 26.04",
+    "spec.lang.k": "Lingue",
+    "spec.lang.v": "Inglese, italiano",
+    "spec.lic.k": "Licenza",
+    "spec.lic.v": "GPL-2.0-or-later, gratis",
     "nav.try": "Provalo",
     "nav.features": "Funzioni",
     "nav.control": "Controllo",
@@ -450,6 +521,7 @@
   };
 
   initHero();
+  initTour();
   initMiss();
   initPlay();
   initHub();
@@ -489,6 +561,26 @@
       }
       if (d.mode === "hold" && holdUntil && performance.now() > holdUntil) { holdUntil = 0; d.angle = 0; d.goLive(); }
     });
+  }
+
+  // Tour: a number on the panel and its card light up together.
+  function initTour() {
+    var map = document.getElementById("tour-map");
+    if (!map) return;
+    var items = map.querySelectorAll("[data-hot]");
+    function light(n) { items.forEach(function (e) { e.classList.toggle("is-on", e.getAttribute("data-hot") === n); }); }
+    items.forEach(function (e) {
+      var n = e.getAttribute("data-hot");
+      e.addEventListener("mouseenter", function () { light(n); });
+      e.addEventListener("focus", function () { light(n); });
+      e.addEventListener("click", function () {
+        light(n);
+        if (!e.classList.contains("hot")) return;
+        var card = map.querySelector('li[data-hot="' + n + '"]');
+        if (card && window.matchMedia("(max-width: 860px)").matches) card.scrollIntoView({ block: "nearest", behavior: REDUCE ? "auto" : "smooth" });
+      });
+    });
+    map.addEventListener("mouseleave", function () { light(null); });
   }
 
   // Try it: the same deck, driven by the visitor.

@@ -21,8 +21,9 @@
     <nav class="nav-links">
       <a href="#why" data-i18n="nav.why">Why</a>
       <a href="#try" data-i18n="nav.try">Try it</a>
-      <a href="#features" data-i18n="nav.features">Features</a>
+      <a href="#tour" data-i18n="nav.tour">Tour</a>
       <a href="#control" data-i18n="nav.control">Control</a>
+      <a href="#specs" data-i18n="nav.specs">Specs</a>
       <a href="https://github.com/angeloruggieridj/obs-multireplay">GitHub</a>
     </nav>
     <div class="lang" role="group" aria-label="Language">
@@ -98,6 +99,47 @@
         <figure class="lay-short"><img src="img/layout-short.png" width="1400" height="340" alt="The MultiReplay dock, short arrangement under the OBS preview" loading="lazy"><figcaption data-i18n="sol.cap2">Docked under the preview</figcaption></figure>
       </div>
       <p class="play-note" data-i18n="sol.note">One panel, three arrangements: it picks the one that fits the room you give it.</p>
+    </div>
+  </section>
+
+  <section class="band band-dark" id="tour">
+    <div class="wrap">
+      <div class="center narrow">
+        <p class="eyebrow" data-i18n="tour.eyebrow">A tour of the panel</p>
+        <h2 data-i18n="tour.title">Every key has one job.</h2>
+        <p class="body" data-i18n="tour.body">The dock is laid out like a replay controller: pictures on top, the list in the middle, the keys where the hands are. Point at a number.</p>
+      </div>
+      <div class="tour" id="tour-map">
+        <figure class="tour-shot">
+          <img src="img/layout-wide.png" width="1500" height="900" alt="The MultiReplay dock with numbered callouts" loading="lazy">
+          <button type="button" class="hot" style="left:13%;top:12%" data-hot="1" aria-label="1">1</button>
+          <button type="button" class="hot" style="left:76%;top:6.5%" data-hot="2" aria-label="2">2</button>
+          <button type="button" class="hot" style="left:66.5%;top:27.5%" data-hot="3" aria-label="3">3</button>
+          <button type="button" class="hot" style="left:13%;top:30.3%" data-hot="4" aria-label="4">4</button>
+          <button type="button" class="hot" style="left:41.5%;top:36.7%" data-hot="5" aria-label="5">5</button>
+          <button type="button" class="hot" style="left:13.6%;top:73.3%" data-hot="6" aria-label="6">6</button>
+          <button type="button" class="hot" style="left:13.4%;top:84.8%" data-hot="7" aria-label="7">7</button>
+          <button type="button" class="hot" style="left:44.2%;top:73.3%" data-hot="8" aria-label="8">8</button>
+          <button type="button" class="hot" style="left:37%;top:83.1%" data-hot="9" aria-label="9">9</button>
+          <button type="button" class="hot" style="left:62.6%;top:81.7%" data-hot="10" aria-label="10">10</button>
+          <button type="button" class="hot" style="left:70%;top:83.1%" data-hot="11" aria-label="11">11</button>
+          <button type="button" class="hot" style="left:42.5%;top:93%" data-hot="12" aria-label="12">12</button>
+        </figure>
+        <ol class="tour-cards">
+          <li data-hot="1" tabindex="0"><span class="num">1</span><div><h3 data-i18n="tour.bays.t">Two replay bays</h3><p data-i18n="tour.bays.b">A on air while you prepare B. Each is an ordinary OBS input in your scenes.</p></div></li>
+          <li data-hot="2" tabindex="0"><span class="num">2</span><div><h3 data-i18n="tour.tiles.t">Every camera, with tally</h3><p data-i18n="tour.tiles.b">Green is the angle you are watching, red is the one on air. Click a tile to pick it.</p></div></li>
+          <li data-hot="3" tabindex="0"><span class="num">3</span><div><h3 data-i18n="tour.tool.t">Live and Monitors</h3><p data-i18n="tour.tool.b">Live snaps the panel back to the live edge; Monitors puts the pictures away to save GPU.</p></div></li>
+          <li data-hot="4" tabindex="0"><span class="num">4</span><div><h3 data-i18n="tour.lists.t">Twenty event lists</h3><p data-i18n="tour.lists.b">Rename them, search across ids, tags and angles, keep a running order of your own.</p></div></li>
+          <li data-hot="5" tabindex="0"><span class="num">5</span><div><h3 data-i18n="tour.cell.t">One cell per angle</h3><p data-i18n="tour.cell.b">Does it play, and at what speed. A click toggles it, no dialogs anywhere.</p></div></li>
+          <li data-hot="6" tabindex="0"><span class="num">6</span><div><h3 data-i18n="tour.rec.t">REC with pre-flight</h3><p data-i18n="tour.rec.b">Free space in minutes of footage, disk speed and RAM are checked before the take starts.</p></div></li>
+          <li data-hot="7" tabindex="0"><span class="num">7</span><div><h3 data-i18n="tour.ab.t">Which bay the keys drive</h3><p data-i18n="tour.ab.b">A, B or both, and the swap key that trades what the two are playing.</p></div></li>
+          <li data-hot="8" tabindex="0"><span class="num">8</span><div><h3 data-i18n="tour.mark.t">Mark backwards</h3><p data-i18n="tour.mark.b">−5s, −10s, −20s, IN and OUT, and trim to the frame on an event already marked.</p></div></li>
+          <li data-hot="9" tabindex="0"><span class="num">9</span><div><h3 data-i18n="tour.transport.t">Transport</h3><p data-i18n="tour.transport.b">Play, stop, reverse, one frame back, one frame forward, and NOW back to the live edge.</p></div></li>
+          <li data-hot="10" tabindex="0"><span class="num">10</span><div><h3 data-i18n="tour.play.t">Play events</h3><p data-i18n="tour.play.b">The one key that takes Program, through your own OBS transitions.</p></div></li>
+          <li data-hot="11" tabindex="0"><span class="num">11</span><div><h3 data-i18n="tour.speed.t">Speed</h3><p data-i18n="tour.speed.b">Presets from 25% to 2×, and a slider from 5% that applies while it moves.</p></div></li>
+          <li data-hot="12" tabindex="0"><span class="num">12</span><div><h3 data-i18n="tour.onair.t">What is on air</h3><p data-i18n="tour.onair.b">The green band fills through the clip or the whole sequence, with the time left. The bar below is the whole recording.</p></div></li>
+        </ol>
+      </div>
     </div>
   </section>
 
@@ -191,6 +233,22 @@
     </div>
   </section>
 
+  <section class="band" id="steps">
+    <div class="wrap">
+      <div class="center narrow">
+        <p class="eyebrow" data-i18n="steps.eyebrow">How it goes</p>
+        <h2 data-i18n="steps.title">From the action to Program in five keys.</h2>
+      </div>
+      <ol class="steps">
+        <li><span class="step-n">1</span><h3 data-i18n="steps.1.t">Record</h3><p data-i18n="steps.1.b">REC starts every angle together, on one timeline.</p></li>
+        <li><span class="step-n">2</span><h3 data-i18n="steps.2.t">Mark</h3><p data-i18n="steps.2.b">After it happens, −5s marks the five seconds you just saw.</p></li>
+        <li><span class="step-n">3</span><h3 data-i18n="steps.3.t">Pick the angle</h3><p data-i18n="steps.3.b">Click the tile with the best view. Tick more angles to play them in a row.</p></li>
+        <li><span class="step-n">4</span><h3 data-i18n="steps.4.t">Send it</h3><p data-i18n="steps.4.b">Play events takes Program with your transition and gives it back at the end.</p></li>
+        <li><span class="step-n">5</span><h3 data-i18n="steps.5.t">Keep it</h3><p data-i18n="steps.5.b">Export the event, or the whole highlights reel, in seconds and without re-encoding.</p></li>
+      </ol>
+    </div>
+  </section>
+
   <section class="band" id="features">
     <div class="wrap">
       <div class="center narrow">
@@ -245,6 +303,31 @@
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="band band-alt" id="specs">
+    <div class="wrap">
+      <div class="center narrow">
+        <p class="eyebrow" data-i18n="spec.eyebrow">Tech specs</p>
+        <h2 data-i18n="spec.title">The numbers.</h2>
+      </div>
+      <dl class="specs">
+        <div><dt data-i18n="spec.angles.k">Angles</dt><dd data-i18n="spec.angles.v">Up to 8, on one shared timeline</dd></div>
+        <div><dt data-i18n="spec.bays.k">Replay bays</dt><dd data-i18n="spec.bays.v">2 (bay B optional), each an OBS input</dd></div>
+        <div><dt data-i18n="spec.latency.k">Live edge</dt><dd data-i18n="spec.latency.v">About 140 ms behind live (measured, Intel iGPU, 1080p30)</dd></div>
+        <div><dt data-i18n="spec.skew.k">Skew between angles</dt><dd data-i18n="spec.skew.v">0 ms: every packet carries the same system clock</dd></div>
+        <div><dt data-i18n="spec.speed.k">Speed</dt><dd data-i18n="spec.speed.v">5% to 200%, changed while playing; slow motion keeps the audio pitch</dd></div>
+        <div><dt data-i18n="spec.reverse.k">Reverse and frame step</dt><dd data-i18n="spec.reverse.v">Both directions; reverse plays silent</dd></div>
+        <div><dt data-i18n="spec.lists.k">Event lists</dt><dd data-i18n="spec.lists.v">20, renameable and searchable, with tags and notes</dd></div>
+        <div><dt data-i18n="spec.export.k">Export</dt><dd data-i18n="spec.export.v">MP4 per event or a highlights reel, by stream copy; YouTube chapters</dd></div>
+        <div><dt data-i18n="spec.control.k">Control</dt><dd data-i18n="spec.control.v">OBS hotkeys, keyboard layer, obs-websocket; JLCooper SloMo Mini, Contour ShuttlePRO v2</dd></div>
+        <div><dt data-i18n="spec.rec.k">Recording layer</dt><dd data-i18n="spec.rec.v">Branch Output (required), one Hybrid MP4 per camera</dd></div>
+        <div><dt data-i18n="spec.obs.k">OBS Studio</dt><dd data-i18n="spec.obs.v">32.0 to 33.0.3, compile-tested in CI</dd></div>
+        <div><dt data-i18n="spec.os.k">Platforms</dt><dd data-i18n="spec.os.v">Windows x64, macOS universal, Ubuntu 24.04 and 26.04</dd></div>
+        <div><dt data-i18n="spec.lang.k">Languages</dt><dd data-i18n="spec.lang.v">English, Italian</dd></div>
+        <div><dt data-i18n="spec.lic.k">Licence</dt><dd data-i18n="spec.lic.v">GPL-2.0-or-later, free</dd></div>
+      </dl>
     </div>
   </section>
 
