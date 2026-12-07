@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MultiReplay for OBS</title>
+  <meta name="description" content="Multicamera instant replay for OBS Studio, in a native dock: every angle on one timeline, slow motion with pitch-correct audio, reverse, frame steps and frame-accurate export.">
+  <meta property="og:title" content="MultiReplay for OBS — Replay it while it’s still live.">
+  <meta property="og:description" content="Multicamera instant replay for OBS Studio, in a native dock: every angle on one timeline, slow motion, reverse, frame steps and frame-accurate export.">
+  <meta property="og:image" content="https://angeloruggieridj.github.io/obs-multireplay/img/layout-wide.png">
+  <meta property="og:type" content="website">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Cpath d='M10 9.5v13l11-6.5z' fill='%23fff'/%3E%3Crect x='22' y='9.5' width='2.6' height='13' rx='1' fill='%2330d158'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top">MultiReplay for OBS</a>
+    <nav class="nav-links">
+      <a href="#why" data-i18n="nav.why">Why</a>
+      <a href="#try" data-i18n="nav.try">Try it</a>
+      <a href="#features" data-i18n="nav.features">Features</a>
+      <a href="#control" data-i18n="nav.control">Control</a>
+      <a href="https://github.com/angeloruggieridj/obs-multireplay">GitHub</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="it" aria-pressed="false">IT</button>
+    </div>
+    <a class="btn btn-small" href="#download" data-i18n="nav.download">Download</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <h1 class="hero-name">MultiReplay for OBS</h1>
+    <p class="hero-tag" data-i18n="hero.title">Replay it while it’s still live.</p>
+    <p class="lead" data-i18n="hero.lead">Multicamera instant replay in a native OBS dock. Mark the moment, pick the angle, play it back a second later, at any speed, while the match keeps recording.</p>
+    <div class="cta">
+      <a class="btn btn-dl" href="https://github.com/angeloruggieridj/obs-multireplay/releases/latest" data-dl><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8M4.5 7.5 8 11l3.5-3.5M3 13.5h10"/></svg><span data-dl-label>Download for Windows</span></a>
+      <a class="link" href="#try" data-i18n="hero.how">Try it in your browser ›</a>
+    </div>
+
+    <div class="deck deck-hero" id="hero-deck" aria-hidden="true">
+      <div class="deck-bay">
+        <canvas class="cam" data-bay></canvas>
+        <div class="bay-tag"><span data-bay-cam>C1</span></div>
+        <span class="state" data-state>LIVE</span>
+        <div class="bug bug-mini">
+          <span class="team team-home">HOME</span><span class="pts" data-score="home">0</span>
+          <span class="pts" data-score="away">0</span><span class="team team-away">AWAY</span>
+          <span class="bug-clock" data-match-clock>00:00</span>
+        </div>
+      </div>
+      <div class="deck-tiles">
+        <figure class="tile"><canvas class="cam" data-tile="0"></canvas><figcaption>C1</figcaption></figure>
+        <figure class="tile"><canvas class="cam" data-tile="1"></canvas><figcaption>C2</figcaption></figure>
+        <figure class="tile"><canvas class="cam" data-tile="2"></canvas><figcaption>C3</figcaption></figure>
+        <figure class="tile"><canvas class="cam" data-tile="3"></canvas><figcaption>C4</figcaption></figure>
+      </div>
+      <div class="onair" data-onair><span class="onair-fill" data-onair-fill></span><span class="onair-text" data-onair-text>—</span></div>
+      <div class="seek" data-seek><span class="seek-head" data-seek-head></span></div>
+    </div>
+    <p class="duel-note" data-hero-note data-i18n="hero.note">A match simulated in your browser and filmed by four cameras. After every goal the replay goes back five seconds and plays it on another angle, at another speed, while the cameras stay live.</p>
+  </section>
+
+  <section class="miss" id="why">
+    <div class="miss-pin">
+      <div class="wrap narrow center">
+        <p class="eyebrow" data-i18n="why.eyebrow">The problem</p>
+        <h2 data-i18n="why.title">A file still being written is a second behind.</h2>
+        <div class="miss-clock" aria-hidden="true">
+          <span class="miss-ghost">1000 ms</span>
+          <span class="miss-digits" data-miss>1000 ms</span>
+        </div>
+        <div class="miss-caps">
+          <p class="miss-cap miss-cap-before" data-i18n="miss.before">behind live, reading the recording off disk</p>
+          <p class="miss-cap miss-cap-after" data-i18n="miss.after">behind live, reading the packets</p>
+        </div>
+        <p class="body" data-i18n="why.body">A replay that reads the recording can see only as far as the muxer has written it: about once a second, and on its own schedule for every camera. The newest moment isn’t there yet, and the angles don’t quite line up.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="center narrow">
+        <p class="eyebrow" data-i18n="sol.eyebrow">The fix</p>
+        <h2 data-i18n="sol.title">Tap the encoders OBS already runs.</h2>
+        <p class="body" data-i18n="sol.body">MultiReplay takes the encoded packets straight from the recording’s encoders and keeps the last minutes of every camera in RAM. No second encode, nothing extra on disk, and every packet carries the same system clock: one mark is the same frame on every angle.</p>
+      </div>
+      <div class="layouts">
+        <figure class="lay-wide"><img src="img/layout-wide.png" width="1500" height="900" alt="The MultiReplay dock, wide arrangement: two bays, eight camera tiles, the event list and the controls" loading="lazy"><figcaption data-i18n="sol.cap1">Docked full width, or floating</figcaption></figure>
+        <figure class="lay-tall"><img src="img/layout-tall.png" width="340" height="900" alt="The MultiReplay dock, tall arrangement for a side dock" loading="lazy"><figcaption data-i18n="sol.cap3">Docked to a side</figcaption></figure>
+        <figure class="lay-short"><img src="img/layout-short.png" width="1400" height="340" alt="The MultiReplay dock, short arrangement under the OBS preview" loading="lazy"><figcaption data-i18n="sol.cap2">Docked under the preview</figcaption></figure>
+      </div>
+      <p class="play-note" data-i18n="sol.note">One panel, three arrangements: it picks the one that fits the room you give it.</p>
+    </div>
+  </section>
+
+  <section class="band band-alt" id="try">
+    <div class="wrap">
+      <div class="center narrow">
+        <p class="eyebrow" data-i18n="try.eyebrow">Try it</p>
+        <h2 data-i18n="try.title">Your turn in the truck.</h2>
+        <p class="body" data-i18n="try.body">The match is live. Mark something, pick a camera, change the speed while it plays, go backwards a frame at a time. The camera tiles follow your review, as they do in the dock.</p>
+      </div>
+
+      <div class="deck deck-play" id="play-deck">
+        <div class="deck-bay">
+          <canvas class="cam" data-bay></canvas>
+          <div class="bay-tag"><span data-bay-cam>C1</span></div>
+          <span class="state" data-state>LIVE</span>
+          <div class="bug bug-mini">
+            <span class="team team-home">HOME</span><span class="pts" data-score="home">0</span>
+            <span class="pts" data-score="away">0</span><span class="team team-away">AWAY</span>
+            <span class="bug-clock" data-match-clock>00:00</span>
+          </div>
+        </div>
+        <div class="deck-tiles">
+          <button type="button" class="tile" data-angle="0"><canvas class="cam" data-tile="0"></canvas><span class="tile-cap">C1 <small data-i18n="cam.wide">Wide</small></span></button>
+          <button type="button" class="tile" data-angle="1"><canvas class="cam" data-tile="1"></canvas><span class="tile-cap">C2 <small data-i18n="cam.tight">Tight</small></span></button>
+          <button type="button" class="tile" data-angle="2"><canvas class="cam" data-tile="2"></canvas><span class="tile-cap">C3 <small data-i18n="cam.goal">Goal</small></span></button>
+          <button type="button" class="tile" data-angle="3"><canvas class="cam" data-tile="3"></canvas><span class="tile-cap">C4 <small data-i18n="cam.reverse">Reverse</small></span></button>
+        </div>
+        <div class="onair" data-onair><span class="onair-fill" data-onair-fill></span><span class="onair-text" data-onair-text>—</span></div>
+        <div class="seek seek-live" data-seek role="slider" tabindex="0" aria-label="Timeline" aria-valuemin="0" aria-valuemax="60" aria-valuenow="60"><span class="seek-head" data-seek-head></span></div>
+
+        <div class="console">
+          <div class="grp">
+            <span class="grp-cap" data-i18n="try.mark">Mark</span>
+            <div class="keys-row">
+              <button type="button" class="k" data-act="in">IN</button>
+              <button type="button" class="k" data-act="out">OUT</button>
+              <button type="button" class="k" data-act="back5">−5s</button>
+              <button type="button" class="k" data-act="back10">−10s</button>
+            </div>
+          </div>
+          <div class="grp">
+            <span class="grp-cap" data-i18n="try.transport">Transport</span>
+            <div class="keys-row">
+              <button type="button" class="k" data-act="rev" aria-label="Play backwards">◀</button>
+              <button type="button" class="k" data-act="stepback" aria-label="One frame back">⏮︎</button>
+              <button type="button" class="k k-play" data-act="play" aria-label="Play or pause">▶</button>
+              <button type="button" class="k" data-act="stepfwd" aria-label="One frame forward">⏭︎</button>
+              <button type="button" class="k k-now" data-act="now">NOW</button>
+            </div>
+          </div>
+          <div class="grp">
+            <span class="grp-cap" data-i18n="try.speed">Speed</span>
+            <div class="keys-row" role="group" aria-label="Speed">
+              <button type="button" class="k chip" data-speed="0.25">25%</button>
+              <button type="button" class="k chip" data-speed="0.5" aria-pressed="true">50%</button>
+              <button type="button" class="k chip" data-speed="0.75">75%</button>
+              <button type="button" class="k chip" data-speed="1">100%</button>
+              <button type="button" class="k chip" data-speed="2">2×</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="events">
+          <div class="ev-head"><span>#</span><span>IN</span><span>OUT</span><span data-i18n="try.cam">Angle</span><span data-i18n="try.vel">Speed</span></div>
+          <div class="ev-rows" data-events></div>
+          <p class="ev-empty" data-ev-empty data-i18n="try.empty">No events yet. Press −5s after something happens, or IN and OUT around it.</p>
+        </div>
+        <p class="play-note" data-notice aria-live="polite"></p>
+        <div hidden data-strings>
+          <span data-i18n="st.live">LIVE</span><span data-i18n="st.replay">REPLAY</span><span data-i18n="st.review">REVIEW</span><span data-i18n="st.paused">PAUSED</span>
+          <span data-i18n="n.in">IN set. Now press OUT.</span>
+          <span data-i18n="n.noev">Mark an event first, or click the timeline to review any moment.</span>
+          <span data-i18n="n.edge">That’s the live edge: there is no next frame yet.</span>
+          <span data-i18n="n.start">That’s the start of the recording.</span>
+          <span data-i18n="n.ring">The browser keeps the last 60 seconds; the plugin keeps minutes.</span>
+          <span data-i18n="n.free">Reviewing footage nobody marked, off air.</span>
+          <span data-i18n="hero.goal">Goal</span><span data-i18n="hero.marked">marked −5 s</span><span data-i18n="hero.playing">replaying</span><span data-i18n="hero.live">cameras live</span>
+          <span data-i18n="dl.for">Download for</span><span data-i18n="dl.other">Also for</span><span data-i18n="dl.win">Installer .exe, or .zip for portable OBS</span><span data-i18n="dl.mac">Universal .pkg, Apple silicon and Intel</span><span data-i18n="dl.linux">.deb for Ubuntu 24.04 (26.04 on the release page)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap stats">
+      <div><strong>8</strong><span data-i18n="stats.angles">angles on one timeline</span></div>
+      <div><strong>138<small>ms</small></strong><span data-i18n="stats.latency">to the live edge</span></div>
+      <div><strong>0<small>ms</small></strong><span data-i18n="stats.skew">skew between angles</span></div>
+      <div><strong>5–200<small>%</small></strong><span data-i18n="stats.speed">speed, no re-encode</span></div>
+    </div>
+  </section>
+
+  <section class="band" id="features">
+    <div class="wrap">
+      <div class="center narrow">
+        <p class="eyebrow" data-i18n="feat.eyebrow">Features</p>
+        <h2 data-i18n="feat.title">Made for the replay seat.</h2>
+      </div>
+      <div class="grid">
+        <article><svg class="feat-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 7v10M21 12h0"/></svg><h3 data-i18n="feat.slow.t">Slow motion that keeps its pitch.</h3><p data-i18n="feat.slow.b">Change the speed while the clip plays, from 5% to 200%. The audio is time-stretched, not resampled, so a voice at half speed still sounds like a voice.</p></article>
+        <article><svg class="feat-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6l-7 6 7 6zM20 6l-7 6 7 6z"/></svg><h3 data-i18n="feat.rev.t">Backwards, a frame at a time.</h3><p data-i18n="feat.rev.b">Reverse playback and single-frame steps both ways, held down to find the exact frame. Pause holds the picture; play resumes from there.</p></article>
+        <article><svg class="feat-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M8.5 8v5l4-2.5z"/></svg><h3 data-i18n="feat.free.t">Review what nobody marked.</h3><p data-i18n="feat.free.b">Drop the bar anywhere and press play: it plays off air. A second press of Play events sends that same moment to Program.</p></article>
+        <article><svg class="feat-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M3 15h18M7 5v4M12 5v4M17 5v4M7 15v4M12 15v4M17 15v4"/></svg><h3 data-i18n="feat.exp.t">Frame-accurate export.</h3><p data-i18n="feat.exp.b">One MP4 per event, exact on the IN, or a highlights reel in a single file with your order, angles and music. Stream copy: no re-encode. YouTube chapters too.</p></article>
+        <article><svg class="feat-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg><h3 data-i18n="feat.health.t">It tells you before it fails.</h3><p data-i18n="feat.health.b">Before REC it checks free space in minutes of footage, disk speed and RAM. During the take it names a dead camera in seconds. It reports, and never takes itself off air.</p></article>
+        <article><svg class="feat-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="8.5" height="12" rx="1.5"/><rect x="13" y="6" width="8.5" height="12" rx="1.5"/><path d="M6.75 10.5v3M16 10.5l2.5 1.5-2.5 1.5z"/></svg><h3 data-i18n="feat.bays.t">Two bays, your scenes.</h3><p data-i18n="feat.bays.b">Each bay is an ordinary OBS input, so transitions, the audio mixer and outputs just work. Keep one on air while you prepare the other.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-dark" id="control">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow" data-i18n="ctl.eyebrow">Control</p>
+        <h2 data-i18n="ctl.title">Drive it by hand.</h2>
+        <p class="body" data-i18n="ctl.body">Every command is an OBS hotkey, and the dock has its own keyboard layer: arrows step a frame, up and down walk the list, Enter plays.</p>
+        <ul class="ticks">
+          <li data-i18n="ctl.hot">A hotkey for every command, registered with OBS: a Stream Deck reaches them with no extra plugin.</li>
+          <li data-i18n="ctl.hw">JLCooper SloMo Mini and Contour ShuttlePRO v2: jog, shuttle, T-bar speed and keys, through small bridges.</li>
+          <li data-i18n="ctl.ws">obs-websocket requests for your own tools and controllers.</li>
+        </ul>
+      </div>
+      <div class="hub" id="hub">
+        <div class="hub-jog">
+          <div class="jog"><span class="jog-ring"></span><span class="jog-dimple"></span></div>
+          <span class="jog-label" data-i18n="ctl.jog">Jog</span>
+        </div>
+        <div class="wires-box" aria-hidden="true"><svg class="wires" viewBox="0 0 100 300" aria-hidden="true">
+            <g class="wire-base"><path d="M0,150 C50,150 50,50 100,50"/><path d="M0,150 L100,150"/><path d="M0,150 C50,150 50,250 100,250"/></g>
+            <g class="wire-pulse"><path pathLength="100" d="M0,150 C50,150 50,50 100,50"/><path pathLength="100" d="M0,150 L100,150"/><path pathLength="100" d="M0,150 C50,150 50,250 100,250"/></g>
+          </svg>
+        </div>
+        <div class="hub-nodes" aria-hidden="true">
+          <div class="node">
+            <span class="node-label">Replay A</span>
+            <div class="mini-onair"><span class="mini-fill" data-h-fill></span><span class="mini-text">0004 · C2 · <b data-h-speed>50%</b></span></div>
+          </div>
+          <div class="node">
+            <span class="node-label">Multiview</span>
+            <div class="mini-tiles" data-h-tiles><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="node">
+            <span class="node-label">Timeline</span>
+            <div class="mini-seek"><i class="mk" style="left:22%"></i><i class="mk" style="left:58%"></i><i class="mk" style="left:81%"></i><span class="mini-head" data-h-head></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="download">
+    <div class="wrap">
+      <div class="center narrow">
+        <h2 data-i18n="dl.title">Free. Open source. OBS 32 or newer.</h2>
+        <p class="body" data-i18n="dl.body">Close OBS, install, then turn on Docks → MultiReplay. On a fresh machine a short dialog asks the five things it needs.</p>
+      </div>
+      <div class="get" id="get">
+        <a class="btn btn-big" href="https://github.com/angeloruggieridj/obs-multireplay/releases/latest" data-dl><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8M4.5 7.5 8 11l3.5-3.5M3 13.5h10"/></svg><span data-dl-label>Download for Windows</span></a>
+        <p class="get-pkg" data-dl-pkg>Installer .exe, or .zip for portable OBS</p>
+        <p class="get-others" data-dl-others><a href="https://github.com/angeloruggieridj/obs-multireplay/releases/latest">macOS</a><a href="https://github.com/angeloruggieridj/obs-multireplay/releases/latest">Linux</a></p>
+      </div>
+      <a class="sd-row" href="https://github.com/OPENSPHERE-Inc/branch-output/releases">
+        <span class="bo-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="9" r="2.2"/><path d="M6 7.2v9.6M18 11.2c0 4-6 3.5-11 6"/></svg></span>
+        <span class="sd-text"><strong>Branch Output</strong><span data-i18n="dl.bo">Required: it is the recording layer. Install it first and set its Interlock to Always ON, or let MultiReplay fetch it for you on first launch.</span></span>
+        <span class="sd-go"><span data-i18n="dl.go">Download</span> ›</span>
+      </a>
+      <p class="fine" data-i18n="dl.fine">The builds are not code-signed. On macOS, if the dock does not appear, clear the quarantine flag as the README explains. Every release ships with SHA-256 checksums and a build attestation, and the in-app updater checks them for you.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span data-i18n="foot.license">GPL-2.0-or-later. Not affiliated with the OBS Project.</span>
+    <nav>
+      <a href="https://github.com/angeloruggieridj/obs-multireplay">GitHub</a>
+      <a href="https://github.com/angeloruggieridj/obs-multireplay/releases" data-i18n="foot.releases">Releases</a>
+      <a href="https://github.com/angeloruggieridj/obs-multireplay/tree/main/tools/hardware-bridge" data-i18n="foot.hw">Hardware bridges</a>
+      <a href="https://github.com/angeloruggieridj/obs-multireplay/issues" data-i18n="foot.issues">Report an issue</a>
+    </nav>
+  </div>
+  <div class="wrap suite">
+    <span data-i18n="foot.suite">Also for OBS:</span>
+    <a href="https://angeloruggieridj.github.io/obs-scoreboard/">ScoreBoard</a>
+    <a href="https://github.com/angeloruggieridj/obs-playlist-deck">Playlist Deck</a>
+    <a href="https://github.com/angeloruggieridj/obs-multiview-pro">Multiview Pro</a>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

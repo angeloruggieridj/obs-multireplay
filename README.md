@@ -14,7 +14,7 @@
 ![Platforms](https://img.shields.io/badge/platforms-Windows%20%C2%B7%20macOS%20%C2%B7%20Linux-lightgrey)
 [![Build provenance](https://img.shields.io/badge/provenance-attested-2da44e?logo=github&logoColor=white)](docs/verification.md)
 
-[English](#english) · [Italiano](#italiano)
+[Website](https://angeloruggieridj.github.io/obs-multireplay/) · [English](#english) · [Italiano](#italiano)
 
 <img src="assets/screenshot-dock.png" alt="The MultiReplay dock inside OBS Studio" width="100%">
 
